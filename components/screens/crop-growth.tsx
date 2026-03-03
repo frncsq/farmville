@@ -108,7 +108,7 @@ export function CropGrowthScreen() {
   const [selectedCrop, setSelectedCrop] = useState<string | null>(null)
 
   return (
-    <div className="min-h-svh bg-background pb-24">
+    <div className="min-h-svh bg-background pb-6">
       <div className="bg-primary px-6 pb-6 pt-8">
         <div className="flex items-center justify-between">
           <div>
