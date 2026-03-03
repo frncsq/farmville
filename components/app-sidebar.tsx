@@ -11,6 +11,11 @@ import {
   Bell,
   PanelLeft,
   Leaf,
+  User,
+  ChevronUp,
+  Settings,
+  LogOut,
+  HelpCircle,
 } from "lucide-react"
 import {
   Sidebar,
@@ -27,7 +32,6 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { Button } from "@/components/ui/button"
 
 interface NavItem {
   icon: React.ElementType
@@ -46,23 +50,34 @@ const mainNavItems: NavItem[] = [
 
 export function AppSidebar() {
   const { currentScreen, navigate, unreadCount } = useApp()
-  const { toggleSidebar, isMobile } = useSidebar()
+  const { toggleSidebar, isMobile, state } = useSidebar()
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
+      {/* Header with logo and collapse toggle */}
       <SidebarHeader className="p-3">
-        <div className="flex items-center gap-2 overflow-hidden">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
-            <Leaf className="size-4 text-primary-foreground" />
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 overflow-hidden">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
+              <Leaf className="size-4 text-primary-foreground" />
+            </div>
+            <span className="truncate font-display text-base font-bold text-sidebar-foreground">
+              Bugaso
+            </span>
           </div>
-          <span className="truncate font-display text-base font-bold text-sidebar-foreground">
-            Bugaso
-          </span>
+          <button
+            onClick={toggleSidebar}
+            className="flex size-8 shrink-0 items-center justify-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground group-data-[collapsible=icon]:hidden"
+            aria-label="Collapse sidebar"
+          >
+            <PanelLeft className="size-4" />
+          </button>
         </div>
       </SidebarHeader>
 
       <SidebarSeparator />
 
+      {/* Main navigation */}
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Navigation</SidebarGroupLabel>
@@ -89,6 +104,7 @@ export function AppSidebar() {
 
         <SidebarSeparator />
 
+        {/* Alerts section */}
         <SidebarGroup>
           <SidebarGroupLabel>Alerts</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -116,16 +132,35 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-3">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleSidebar}
-          className="size-8 text-sidebar-foreground hover:bg-sidebar-accent"
-          aria-label="Toggle Sidebar"
-        >
-          <PanelLeft className="size-4" />
-        </Button>
+      <SidebarSeparator />
+
+      {/* Profile footer */}
+      <SidebarFooter className="p-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              isActive={currentScreen === "profile"}
+              tooltip="Profile"
+              size="lg"
+              onClick={() => {
+                navigate("profile")
+                if (isMobile) toggleSidebar()
+              }}
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15">
+                <User className="size-4 text-primary" />
+              </div>
+              <div className="flex flex-col truncate leading-tight">
+                <span className="truncate text-sm font-semibold text-sidebar-foreground">
+                  Juan Dela Cruz
+                </span>
+                <span className="truncate text-xs text-sidebar-foreground/60">
+                  Sunshine Farm
+                </span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   )
