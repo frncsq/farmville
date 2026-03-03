@@ -11,6 +11,7 @@ export type Screen =
   | "analytics"
   | "map"
   | "notifications"
+  | "profile"
 
 interface AppState {
   currentScreen: Screen

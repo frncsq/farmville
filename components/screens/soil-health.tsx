@@ -81,7 +81,7 @@ export function SoilHealthScreen() {
   const [season, setSeason] = useState("current")
 
   return (
-    <div className="min-h-svh bg-background pb-24">
+    <div className="min-h-svh bg-background pb-6">
       <div className="bg-primary px-6 pb-6 pt-8">
         <h1 className="font-display text-xl font-bold text-primary-foreground">
           Soil Health

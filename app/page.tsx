@@ -1,7 +1,8 @@
 "use client"
 
 import { AppProvider, useApp } from "@/lib/app-context"
-import { BottomNav } from "@/components/bottom-nav"
+import { AppSidebar } from "@/components/app-sidebar"
+import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
 import { OnboardingScreen } from "@/components/screens/onboarding"
 import { DashboardScreen } from "@/components/screens/dashboard"
 import { SoilHealthScreen } from "@/components/screens/soil-health"
@@ -20,33 +21,40 @@ function AppScreens() {
   }
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentScreen}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2 }}
-        >
-          {currentScreen === "dashboard" && <DashboardScreen />}
-          {currentScreen === "soil" && <SoilHealthScreen />}
-          {currentScreen === "crops" && <CropGrowthScreen />}
-          {currentScreen === "pests" && <PestAlertsScreen />}
-          {currentScreen === "analytics" && <AnalyticsScreen />}
-          {currentScreen === "map" && <FarmMapScreen />}
-          {currentScreen === "notifications" && <NotificationsScreen />}
-        </motion.div>
-      </AnimatePresence>
-      <BottomNav />
-    </>
+    <SidebarProvider defaultOpen={true}>
+      <AppSidebar />
+      <SidebarInset>
+        <header className="flex h-12 items-center gap-2 border-b border-border px-4 md:hidden">
+          <SidebarTrigger />
+          <span className="font-display text-sm font-bold text-foreground">Bugaso</span>
+        </header>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentScreen}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="flex-1"
+          >
+            {currentScreen === "dashboard" && <DashboardScreen />}
+            {currentScreen === "soil" && <SoilHealthScreen />}
+            {currentScreen === "crops" && <CropGrowthScreen />}
+            {currentScreen === "pests" && <PestAlertsScreen />}
+            {currentScreen === "analytics" && <AnalyticsScreen />}
+            {currentScreen === "map" && <FarmMapScreen />}
+            {currentScreen === "notifications" && <NotificationsScreen />}
+          </motion.div>
+        </AnimatePresence>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }
 
 export default function Home() {
   return (
     <AppProvider>
-      <main className="mx-auto max-w-lg">
+      <main>
         <AppScreens />
       </main>
     </AppProvider>

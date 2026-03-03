@@ -44,7 +44,7 @@ export function DashboardScreen() {
   const { navigate } = useApp()
 
   return (
-    <div className="min-h-svh bg-background pb-24">
+    <div className="min-h-svh bg-background pb-6">
       {/* Header */}
       <div className="bg-primary px-6 pb-10 pt-8">
         <div className="flex items-center justify-between">
